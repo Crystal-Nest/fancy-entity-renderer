@@ -1,5 +1,6 @@
 package it.crystalnest.fancy_entity_renderer.api.entity.player.model;
 
+import net.minecraft.client.model.ArmorStandModelTransformer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -29,7 +30,7 @@ public class FancyPlayerCapeModel extends HumanoidModel<AvatarRenderState> {
   private static ModelPart getModelPart(EntityModelSet modelSet, boolean isBaby) {
     LayerDefinition layerDefinition = modelSet.roots.get(ModelLayers.PLAYER_CAPE);
     if (isBaby) {
-      layerDefinition = layerDefinition.apply(BABY_TRANSFORMER);
+      layerDefinition = layerDefinition.apply(ArmorStandModelTransformer.ARMOR_STAND_SMALL_ARMOR);
     }
     return layerDefinition.bakeRoot();
   }

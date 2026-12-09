@@ -1,6 +1,7 @@
 package it.crystalnest.fancy_entity_renderer.api.entity.player.model;
 
 import it.crystalnest.fancy_entity_renderer.api.entity.player.state.FancyPlayerRenderState;
+import net.minecraft.client.model.ArmorStandModelTransformer;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.LayerDefinitions;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -43,7 +44,7 @@ public class FancyPlayerModel extends PlayerModel {
   private static ModelPart getModelPart(EntityModelSet modelSet, boolean isSlim, boolean isBaby) {
     LayerDefinition layerDefinition = modelSet.roots.get(isSlim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER);
     if (isBaby) {
-      layerDefinition = layerDefinition.apply(BABY_TRANSFORMER);
+      layerDefinition = layerDefinition.apply(ArmorStandModelTransformer.ARMOR_STAND_SMALL_ARMOR);
     }
     return layerDefinition.bakeRoot();
   }
@@ -57,7 +58,7 @@ public class FancyPlayerModel extends PlayerModel {
   public static ArmorModelSet<PlayerModel> getBabyArmorModel(boolean isSlim) {
     return PlayerModel
       .createArmorMeshSet(LayerDefinitions.INNER_ARMOR_DEFORMATION, LayerDefinitions.OUTER_ARMOR_DEFORMATION)
-      .map(mesh -> new FancyPlayerModel(LayerDefinition.create(mesh, 64, 32).apply(BABY_TRANSFORMER).bakeRoot(), isSlim));
+      .map(mesh -> new FancyPlayerModel(LayerDefinition.create(mesh, 64, 32).apply(ArmorStandModelTransformer.ARMOR_STAND_SMALL_ARMOR).bakeRoot(), isSlim));
   }
 
   /**

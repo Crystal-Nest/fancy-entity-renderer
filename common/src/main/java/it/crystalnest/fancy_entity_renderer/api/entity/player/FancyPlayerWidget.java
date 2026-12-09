@@ -193,13 +193,10 @@ public class FancyPlayerWidget extends AbstractWidget {
    * Renders the widget.
    *
    * @param gfx GUI graphics.
-   * @param mouseX mouse x coordinate.
-   * @param mouseY mouse y coordinate.
-   * @param partialTick partial tick.
    */
   @Override
-  protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
-    updateRenderState(getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+  protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor gfx) {
+    updateRenderState(getX(), getY(), getWidth(), getHeight(), gfx.mouseX(), gfx.mouseY(), gfx.partialTicks());
     float offsetX = 0;
     // Taken from AvatarRenderer#getRenderOffset(AvatarRenderState)
     float offsetY = renderState.isCrouching ? renderState.scale / -8 : 0;

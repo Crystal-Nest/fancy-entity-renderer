@@ -285,7 +285,7 @@ public final class DevTestScreen extends OptionsSubScreen {
     }
 
     @Override
-    public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
       for (int i = 0; i < children.size(); i++) {
         AbstractWidget widget = children.get(i).widget();
         // Vertical centering
@@ -297,7 +297,7 @@ public final class DevTestScreen extends OptionsSubScreen {
         // Offset by half of the widget's width to precisely center it inside its column
         int widgetX = columnCenter - widget.getWidth() / 2;
         widget.setPosition(widgetX, centeredY);
-        widget.extractRenderState(graphics, mouseX, mouseY, a);
+        widget.extractRenderState(graphics);
       }
     }
   }
